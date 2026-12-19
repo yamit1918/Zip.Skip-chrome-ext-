@@ -131,6 +131,12 @@ Field detection lives in `roleOf()` in `extension/content.js`. It trusts `autoco
 1. Bump `version` in `extension/manifest.json` and add a line to `CHANGELOG.md`.
 2. Run `python tools/package.py` (or download the `release-zips` file from the latest CI run).
 3. On GitHub: **Releases → Draft a new release**, tag it `v1.0.1` (match the manifest), attach `skip-to-zip-extension-v*.zip` and `SHA256SUMS.txt`, and publish.
+4. skip2zip.mp4
+5. 
+
+https://github.com/user-attachments/assets/fb415d51-bb01-4b42-835a-3aef558418ff
+
+
 
 ## Troubleshooting
 
