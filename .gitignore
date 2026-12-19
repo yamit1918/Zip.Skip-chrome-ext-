@@ -1,0 +1,17 @@
+# build output: publish these as GitHub Release files, not in the repo
+dist/
+
+# local tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+v/
+tests/popup.png
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skip to ZIP</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div>
+      <h1>Skip to ZIP</h1>
+      <p id="status" class="status">Loading&hellip;</p>
+    </div>
+    <label class="switch" title="Turn everything on or off (Alt+Shift+Z)">
+      <input type="checkbox" id="enabled" aria-label="Enable Skip to ZIP">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <section id="options">
+    <label class="row">
+      <input type="checkbox" id="jump">
+      <span>
+        <strong>Tab jumps to ZIP</strong>
+        <small>From Street (or Apt) straight to ZIP.</small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="autofill">
+      <span>
+        <strong>Auto-fill from ZIP</strong>
+        <small>Fills empty City, State, Country. Never overwrites what you typed.</small>
+      </span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="toast">
+      <span>
+        <strong>Show confirmation</strong>
+        <small>Small note when fields get filled.</small>
+      </span>
+    </label>
+  </section>
+
+  <section id="site" hidden>
+    <button id="siteBtn" type="button"></button>
+  </section>
+
+  <footer>
+    Offline &middot; no data leaves your browser &middot; <span id="ver"></span>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

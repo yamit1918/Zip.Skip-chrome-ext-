@@ -1,0 +1,7 @@
+* text=auto
+# Data files must stay byte-for-byte identical on every OS (checksums, parsing)
+data/* -text
+ahk/zips.tsv -text eol=lf
+extension/data/zips.json -text
+*.db binary
+*.png binary

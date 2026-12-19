@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><title>controlled inputs</title>
+<div id=app>
+ <input id=street placeholder="Street address">
+ <input id=city placeholder="City">
+ <input id=state placeholder="State">
+ <input id=zip placeholder="Postal code">
+</div>
+<pre id=committed></pre>
+<script>
+// Emulates React's controlled inputs: the page keeps its own state, updated only when an
+// input event arrives AND the DOM value differs from React's value tracker. Anything set
+// via a plain `el.value = x` (tracker updated) is "swallowed" and reverts on re-render.
+const state = {street:"",city:"",state:"",zip:""};
+for (const el of document.querySelectorAll("#app input")) {
+  let tracked = "";
+  const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+  Object.defineProperty(el,"value",{configurable:true,
+    get(){return proto.get.call(this)},
+    set(v){tracked=String(v); proto.set.call(this,v)}});   // React's tracker trick
+  el.addEventListener("input",()=>{
+    const cur = proto.get.call(el);
+    if (cur === tracked) return;           // React ignores: value "didn't change"
+    tracked = cur; state[el.id]=cur; render();
+  });
+}
+function render(){
+  document.getElementById("committed").textContent = JSON.stringify(state);
+  for (const el of document.querySelectorAll("#app input")) {
+    if (proto_get(el) !== state[el.id]) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(el,state[el.id]); }
+  }
+}
+function proto_get(el){return Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").get.call(el)}
+</script>

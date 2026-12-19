@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Skip to ZIP",
+  "version": "1.0.0",
+  "description": "Tab from your street address straight to ZIP, then auto-fill City, State and Country from the ZIP. 100% offline.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Skip to ZIP",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-enabled": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z"
+      },
+      "description": "Turn Skip to ZIP on or off"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

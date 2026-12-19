@@ -1,0 +1,7 @@
+{
+  "name": "skip-zip-tests",
+  "private": true,
+  "description": "End-to-end tests for the Skip to ZIP extension",
+  "scripts": { "test": "node run_tests.js" },
+  "devDependencies": { "playwright": "^1.49.0" }
+}
